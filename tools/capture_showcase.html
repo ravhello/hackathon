@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture YourNextPurchase replay</title>
+  <link rel="stylesheet" href="../docs/showcase/showcase.css">
+  <link rel="stylesheet" href="../docs/showcase/standalone.css">
+  <style>
+    main { width: 1120px; margin: 20px; }
+    .capture-controls { margin-top: 16px; }
+    .capture-controls button { font: inherit; padding: 8px 12px; }
+    [data-ynp-demo] .ynp-card { animation: none; }
+    [data-ynp-demo] .ynp-photo { height: 162px; }
+    [data-ynp-demo] .ynp-photo.ynp-thumb { height: 35px; }
+    [data-ynp-demo] .ynp-layout { min-height: 316px; }
+    [data-ynp-demo] .ynp-update { min-height: 64px; }
+  </style>
+  <script defer src="../node_modules/html-to-image/dist/html-to-image.js"></script>
+  <script defer src="../docs/showcase/showcase.js"></script>
+</head>
+<body>
+  <main>
+    <div data-ynp-demo data-ynp-src="../docs/showcase/scenarios.json"></div>
+    <div class="capture-controls">
+      <button id="capture" type="button">Capture four frames</button>
+      <output id="result" aria-live="polite"></output>
+    </div>
+  </main>
+  <script>
+    const button = document.querySelector("#capture");
+    const result = document.querySelector("#result");
+    const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      result.textContent = "Capturing…";
+      try {
+        await document.fonts.ready;
+        const surface = document.querySelector(".ynp-shell");
+        const scenes = [];
+        for (const step of surface.querySelectorAll("[data-ynp-step]")) {
+          step.click();
+          await settle();
+          scenes.push(await htmlToImage.toPng(surface, {pixelRatio: 1, backgroundColor: "#f7f6f0"}));
+        }
+        if (scenes.length !== 4) throw new Error("Expected four captured scenes");
+        const response = await fetch("/__capture", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(scenes),
+        });
+        if (!response.ok) throw new Error("The local capture server rejected the frames");
+        result.textContent = "Four frames captured.";
+      } catch (error) {
+        result.textContent = String(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

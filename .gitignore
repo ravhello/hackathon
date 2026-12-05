@@ -9,3 +9,5 @@ __pycache__/
 /data/*.csv
 /data/*.zip
 /streamlit/stocks_dataset.csv
+/node_modules/
+/showcase-frames.json

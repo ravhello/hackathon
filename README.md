@@ -4,9 +4,11 @@ An inventory-aware recommendation system for a sporting goods shop. It uses purc
 
 **2025 DSBA Data Science Hackathon winner.** YourNextPurchase was built by one of two winning teams at the February 2025 hackathon organized by Eleven Strategy for the joint ESSEC Business School and CentraleSupélec program. [Organizer announcement](https://www.linkedin.com/posts/eleven-strategy_hackathon-dsba-datascience-activity-7297184662018252801-eHD1)
 
-[![Replay of stock-aware recommendations for a fictional sporting goods shop](docs/media/recommendation-replay.gif)](docs/media/recommendation-replay.mp4)
+[![YourNextPurchase storefront replay showing popularity, purchase history, basket suggestions and stock changes](docs/media/recommendation-replay.gif)](https://insightfully.it/en/projects/#yournextpurchase)
 
-The replay shows a new shopper, a returning runner, a complementary item moving to the top after a basket addition, and the same item dropping out when stock changes. It uses the same deterministic ranking code and fictional catalog as the Streamlit demo.
+[Try the interactive showcase on Insightfully](https://insightfully.it/en/projects/#yournextpurchase) · [Watch the MP4](docs/media/recommendation-replay.mp4)
+
+The animation captures the same storefront component as the interactive showcase. It follows four scenarios exported from the Python ranking engine. Popular items greet a new shopper. Running history puts road shoes first. Adding the shoes makes socks the top suggestion. When the socks go out of stock, a reflective vest takes their place.
 
 ## Run the demo
 
@@ -72,13 +74,23 @@ The team’s first Streamlit marketplace combined hybrid LightFM ranking, popula
 
 The legacy source is retained for reference. Its original data and fitted model binaries are excluded from the current checkout because redistribution terms are undocumented. The new benchmark evaluates the lightweight showcase ranker. It does not report results for the original experiments.
 
-## Regenerate the visuals
+## Replay source and media
 
-Install the optional media dependencies and make FFmpeg available on your PATH, then run:
+The storefront is in [docs/showcase](docs/showcase/). To run it independently, start a local server with `python -m http.server 8751 --bind 127.0.0.1` from the repository directory and open [the local replay](http://127.0.0.1:8751/docs/showcase/).
+
+```bash
+python tools/export_showcase.py          # Refresh the four scenarios from the recommender
+python tools/export_showcase.py --check  # Check that the committed scenarios match
+```
+
+To capture new GIF and MP4 files, install the optional media dependencies and FFmpeg. Use Node.js to install the local capture utility and start the capture server:
 
 ```bash
 python -m pip install -r requirements-media.txt
-python tools/render_media.py
+npm install --no-save --package-lock=false --ignore-scripts html-to-image@1.11.13
+python tools/serve_showcase.py showcase-frames.json
 ```
 
-The renderer writes the replay, sharing image, benchmark chart and JSON into [docs/](docs/).
+Open [the capture page](http://127.0.0.1:8752/tools/capture_showcase.html) and select **Capture four frames**. Then run `python tools/render_media.py --frames showcase-frames.json`. To regenerate the benchmark chart and report alone, omit the `--frames` argument.
+
+The synthetic catalog uses illustrative product photography generated for this demo. The local storefront uses [Manrope under the SIL Open Font License](docs/showcase/OFL-Manrope.txt).

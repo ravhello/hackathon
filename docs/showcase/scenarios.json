@@ -1,0 +1,312 @@
+{
+  "products": {
+    "P01": {
+      "id": "P01",
+      "name": "Pace Road Shoes",
+      "sport": "Running",
+      "price": 92
+    },
+    "P02": {
+      "id": "P02",
+      "name": "Tempo Socks",
+      "sport": "Running",
+      "price": 14
+    },
+    "P03": {
+      "id": "P03",
+      "name": "Hydration Belt",
+      "sport": "Running",
+      "price": 34
+    },
+    "P04": {
+      "id": "P04",
+      "name": "Reflective Vest",
+      "sport": "Running",
+      "price": 29
+    },
+    "P05": {
+      "id": "P05",
+      "name": "Trail Running Shoes",
+      "sport": "Running",
+      "price": 110
+    },
+    "P06": {
+      "id": "P06",
+      "name": "Running Cap",
+      "sport": "Running",
+      "price": 19
+    },
+    "P07": {
+      "id": "P07",
+      "name": "Road Helmet",
+      "sport": "Cycling",
+      "price": 68
+    },
+    "P08": {
+      "id": "P08",
+      "name": "Insulated Bottle",
+      "sport": "Cycling",
+      "price": 16
+    },
+    "P09": {
+      "id": "P09",
+      "name": "Mini Bike Pump",
+      "sport": "Cycling",
+      "price": 24
+    },
+    "P10": {
+      "id": "P10",
+      "name": "Padded Gloves",
+      "sport": "Cycling",
+      "price": 22
+    },
+    "P11": {
+      "id": "P11",
+      "name": "Rear Safety Light",
+      "sport": "Cycling",
+      "price": 35
+    },
+    "P12": {
+      "id": "P12",
+      "name": "Saddle Bag",
+      "sport": "Cycling",
+      "price": 26
+    },
+    "P13": {
+      "id": "P13",
+      "name": "Summit Daypack",
+      "sport": "Hiking",
+      "price": 64
+    },
+    "P14": {
+      "id": "P14",
+      "name": "Trekking Poles",
+      "sport": "Hiking",
+      "price": 48
+    },
+    "P15": {
+      "id": "P15",
+      "name": "Trail Gaiters",
+      "sport": "Hiking",
+      "price": 26
+    },
+    "P16": {
+      "id": "P16",
+      "name": "Water Filter",
+      "sport": "Hiking",
+      "price": 38
+    },
+    "P17": {
+      "id": "P17",
+      "name": "Merino Hiking Socks",
+      "sport": "Hiking",
+      "price": 20
+    },
+    "P18": {
+      "id": "P18",
+      "name": "Pack Rain Cover",
+      "sport": "Hiking",
+      "price": 15
+    },
+    "P19": {
+      "id": "P19",
+      "name": "Training Mat",
+      "sport": "Fitness",
+      "price": 42
+    },
+    "P20": {
+      "id": "P20",
+      "name": "Resistance Bands",
+      "sport": "Fitness",
+      "price": 24
+    },
+    "P21": {
+      "id": "P21",
+      "name": "Foam Roller",
+      "sport": "Fitness",
+      "price": 30
+    },
+    "P22": {
+      "id": "P22",
+      "name": "Training Towel",
+      "sport": "Fitness",
+      "price": 12
+    },
+    "P23": {
+      "id": "P23",
+      "name": "Adjustable Jump Rope",
+      "sport": "Fitness",
+      "price": 17
+    },
+    "P24": {
+      "id": "P24",
+      "name": "Grip Pads",
+      "sport": "Fitness",
+      "price": 13
+    },
+    "P25": {
+      "id": "P25",
+      "name": "Lane Swim Goggles",
+      "sport": "Swimming",
+      "price": 28
+    },
+    "P26": {
+      "id": "P26",
+      "name": "Silicone Swim Cap",
+      "sport": "Swimming",
+      "price": 12
+    },
+    "P27": {
+      "id": "P27",
+      "name": "Kickboard",
+      "sport": "Swimming",
+      "price": 23
+    },
+    "P28": {
+      "id": "P28",
+      "name": "Microfiber Towel",
+      "sport": "Swimming",
+      "price": 25
+    },
+    "P29": {
+      "id": "P29",
+      "name": "Training Fins",
+      "sport": "Swimming",
+      "price": 36
+    },
+    "P30": {
+      "id": "P30",
+      "name": "Mesh Gear Bag",
+      "sport": "Swimming",
+      "price": 18
+    },
+    "P31": {
+      "id": "P31",
+      "name": "Court Racket",
+      "sport": "Tennis",
+      "price": 86
+    },
+    "P32": {
+      "id": "P32",
+      "name": "Practice Balls",
+      "sport": "Tennis",
+      "price": 11
+    },
+    "P33": {
+      "id": "P33",
+      "name": "Tennis Overgrip",
+      "sport": "Tennis",
+      "price": 10
+    },
+    "P34": {
+      "id": "P34",
+      "name": "Court Shoes",
+      "sport": "Tennis",
+      "price": 74
+    },
+    "P35": {
+      "id": "P35",
+      "name": "Wristbands",
+      "sport": "Tennis",
+      "price": 13
+    },
+    "P36": {
+      "id": "P36",
+      "name": "Racket Cover",
+      "sport": "Tennis",
+      "price": 18
+    }
+  },
+  "stages": [
+    {
+      "day": "2025-02-22",
+      "profile": null,
+      "cart": [],
+      "missing": [],
+      "picks": [
+        {
+          "id": "P19",
+          "reason": "Popular with shoppers"
+        },
+        {
+          "id": "P32",
+          "reason": "Popular with shoppers"
+        },
+        {
+          "id": "P25",
+          "reason": "Popular with shoppers"
+        }
+      ],
+      "in_stock_count": 33
+    },
+    {
+      "day": "2025-02-22",
+      "profile": "Running 01",
+      "cart": [],
+      "missing": [],
+      "picks": [
+        {
+          "id": "P01",
+          "reason": "Matches your running history"
+        },
+        {
+          "id": "P02",
+          "reason": "Matches your running history"
+        },
+        {
+          "id": "P03",
+          "reason": "Matches your running history"
+        }
+      ],
+      "in_stock_count": 33
+    },
+    {
+      "day": "2025-02-22",
+      "profile": "Running 01",
+      "cart": [
+        "P01"
+      ],
+      "missing": [],
+      "picks": [
+        {
+          "id": "P02",
+          "reason": "Frequently bought with your basket"
+        },
+        {
+          "id": "P03",
+          "reason": "Matches your running history"
+        },
+        {
+          "id": "P05",
+          "reason": "Matches your running history"
+        }
+      ],
+      "in_stock_count": 33
+    },
+    {
+      "day": "2025-02-28",
+      "profile": "Running 01",
+      "cart": [
+        "P01"
+      ],
+      "missing": [
+        "P02"
+      ],
+      "picks": [
+        {
+          "id": "P04",
+          "reason": "Matches your running history"
+        },
+        {
+          "id": "P03",
+          "reason": "Matches your running history"
+        },
+        {
+          "id": "P05",
+          "reason": "Matches your running history"
+        }
+      ],
+      "in_stock_count": 32
+    }
+  ]
+}

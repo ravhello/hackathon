@@ -1,0 +1,10 @@
+@font-face {
+  font-family: Manrope;
+  src: url("Manrope-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body { background: #f7f6f0; color: #142a22; margin: 0; font-family: Manrope, system-ui, sans-serif; }
+main { width: min(1120px, calc(100% - 24px)); margin: clamp(14px, 3vw, 36px) auto; }
+.page-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.page-credit { font-size: .75rem; color: #465a50; margin: .65rem 0 0; }
