@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.streamlit/secrets.toml
+/research-data/
+*.parquet
+*.pkl
+*.joblib
+/data/*.csv
+/data/*.zip
+/streamlit/stocks_dataset.csv

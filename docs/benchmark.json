@@ -1,0 +1,54 @@
+{
+  "k": 5,
+  "runs": [
+    {
+      "seed": 42,
+      "train_end_exclusive": "2025-02-22",
+      "queries": 120,
+      "popularity": {
+        "hit_rate": 0.275,
+        "mrr": 0.14125
+      },
+      "personalized": {
+        "hit_rate": 0.825,
+        "mrr": 0.5086111111111111
+      }
+    },
+    {
+      "seed": 43,
+      "train_end_exclusive": "2025-02-22",
+      "queries": 120,
+      "popularity": {
+        "hit_rate": 0.2916666666666667,
+        "mrr": 0.14666666666666667
+      },
+      "personalized": {
+        "hit_rate": 0.7916666666666666,
+        "mrr": 0.47875
+      }
+    },
+    {
+      "seed": 44,
+      "train_end_exclusive": "2025-02-22",
+      "queries": 120,
+      "popularity": {
+        "hit_rate": 0.2833333333333333,
+        "mrr": 0.11513888888888889
+      },
+      "personalized": {
+        "hit_rate": 0.8916666666666667,
+        "mrr": 0.5458333333333333
+      }
+    }
+  ],
+  "mean": {
+    "popularity": {
+      "hit_rate": 0.2833333333333333,
+      "mrr": 0.13435185185185183
+    },
+    "personalized": {
+      "hit_rate": 0.8361111111111111,
+      "mrr": 0.5110648148148148
+    }
+  }
+}
