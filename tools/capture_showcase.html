@@ -13,7 +13,7 @@
     [data-ynp-demo] .ynp-card { animation: none; }
     [data-ynp-demo] .ynp-photo { height: 162px; }
     [data-ynp-demo] .ynp-photo.ynp-thumb { height: 35px; }
-    [data-ynp-demo] .ynp-layout { min-height: 316px; }
+    [data-ynp-demo] .ynp-layout { min-height: var(--ynp-capture-height, 316px); }
     [data-ynp-demo] .ynp-update { min-height: 64px; }
   </style>
   <script defer src="../node_modules/html-to-image/dist/html-to-image.js"></script>
@@ -38,8 +38,17 @@
       try {
         await document.fonts.ready;
         const surface = document.querySelector(".ynp-shell");
+        const steps = surface.querySelectorAll("[data-ynp-step]");
+        surface.style.removeProperty("--ynp-capture-height");
+        let height = 0;
+        for (const step of steps) {
+          step.click();
+          height = Math.max(height, surface.querySelector(".ynp-layout").getBoundingClientRect().height);
+        }
+        surface.style.setProperty("--ynp-capture-height", Math.ceil(height) + "px");
+
         const scenes = [];
-        for (const step of surface.querySelectorAll("[data-ynp-step]")) {
+        for (const step of steps) {
           step.click();
           await settle();
           scenes.push(await htmlToImage.toPng(surface, {pixelRatio: 1, backgroundColor: "#f7f6f0"}));

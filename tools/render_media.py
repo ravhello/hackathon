@@ -41,7 +41,7 @@ TRANSITION_FRAMES = 5
 SOCIAL_SIZE = (1200, 630)
 BACKDROP = "#13362b"
 GIF_MAX_BYTES = 1_000_000
-GIF_VARIANTS = ((960, 192), (960, 128), (864, 128), (800, 112))
+GIF_VARIANTS = ((1120, 192), (1120, 128), (1072, 128), (1008, 112))
 
 def chart(report, output):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.1), facecolor=PAPER)
@@ -136,8 +136,9 @@ def build_timeline(scenes):
 
 def write_gif(scenes, timeline, path):
     delays = [round(frames * 100 / VIDEO_FPS) * 10 for _, frames in timeline]
+    source_width, source_height = scenes[0].size
     for width, colors in GIF_VARIANTS:
-        size = (width, width * 9 // 16)
+        size = (width, round(width * source_height / source_width))
         samples = Image.new("RGB", (size[0], size[1] * len(scenes)))
         for index, scene in enumerate(scenes):
             samples.paste(scene.resize(size, Image.Resampling.LANCZOS), (0, index * size[1]))
@@ -154,12 +155,16 @@ def write_gif(scenes, timeline, path):
 def write_media(captures, output, encoder):
     # Keep the widget origin fixed even when a stage adds a row or button.
     viewport = (max(image.width for image in captures), max(image.height for image in captures))
-    scenes = []
+    video_scenes = []
+    gif_scenes = []
     for image in captures:
         aligned = Image.new("RGBA", viewport)
         aligned.paste(image, (0, 0))
-        scenes.append(frame_canvas(aligned, VIDEO_SIZE))
-    timeline = build_timeline(scenes)
+        video_scenes.append(frame_canvas(aligned, VIDEO_SIZE))
+        paper = Image.new("RGBA", viewport, PAPER)
+        paper.alpha_composite(aligned)
+        gif_scenes.append(paper.convert("RGB"))
+    timeline = build_timeline(video_scenes)
     with TemporaryDirectory(prefix="ynp-media-", dir=output) as temp_dir:
         temporary = Path(temp_dir)
         entries = ["ffconcat version 1.0"]
@@ -183,7 +188,7 @@ def write_media(captures, output, encoder):
         ], check=True)
 
         replay = temporary / "recommendation-replay.gif"
-        write_gif(scenes, timeline, replay)
+        write_gif(gif_scenes, build_timeline(gif_scenes), replay)
         sharing = temporary / "social-preview.png"
         frame_canvas(captures[2], SOCIAL_SIZE, padding=16).save(sharing, optimize=True)
         for path in (movie, replay, sharing):
